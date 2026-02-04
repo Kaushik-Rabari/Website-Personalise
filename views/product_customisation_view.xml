@@ -1,0 +1,44 @@
+<odoo>
+
+    <record id="product_template_inherited_form" model="ir.ui.view">
+        <field name="name">product.template.inherited.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-block">
+                    <field name="is_custom"/>
+                    <label for="is_custom"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_variant_inherited_form" model="ir.ui.view">
+        <field name="name">product.product.inherited.form</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Personalise Product" invisible="is_custom != True">
+                    <group name="customisation" string="Style Customization">
+                        <field name="custom_attributes" nolabel="1">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <!-- <field name="is_cust"/> -->
+                                <!-- <field name="product_id"/> -->
+                                <field name="name"/>
+                                <field name="attr_id"/>
+                                <field name="left" widget="float"/>
+                                <field name="top" widget="float"/>
+                                <field name="font_size"/>
+                                <field name="max_char"/>
+                                <field name="font_color"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>
